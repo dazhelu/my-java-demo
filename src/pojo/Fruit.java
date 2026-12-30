@@ -2,41 +2,18 @@ package pojo;
 
 import java.math.BigDecimal;
 
-public class Fruit {
-    //水果名称
+public abstract class Fruit {
+    /** 水果名称 */
     private String name;
-    //水果价格
+    /** 水果价格 */
     private BigDecimal price;
-    //水果折扣
-    private BigDecimal discount;
-    //水果重量
-    private BigDecimal weight;
 
-    public Fruit(String name, BigDecimal price, BigDecimal discount, BigDecimal weight){
+    public Fruit(String name, BigDecimal price){
         this.name = name;
         this.price = price;
-        this.discount = discount;
-        this.weight = weight;
     }
 
-    /**
-     * 计算单种水果的金额
-     * @return 单种水果的金额
-     */
-    public BigDecimal calculatePrice(){
-        if (price != null && discount != null){
-            return this.price.multiply(this.discount).multiply(this.weight);
-        }
-        return new BigDecimal("0");
-    }
 
-    public void setDiscount(BigDecimal discount) {
-        this.discount = discount;
-    }
-
-    public BigDecimal getDiscount() {
-        return this.discount;
-    }
 
     public BigDecimal getPrice() {
         return this.price;
@@ -54,11 +31,12 @@ public class Fruit {
         this.name = name;
     }
 
-    public BigDecimal getWeight() {
-        return this.weight;
+    public BigDecimal originalCost(BigDecimal weight) {
+        if (weight.compareTo(new BigDecimal("0")) < 0) {
+            throw new IllegalArgumentException("购买斤数必须为大于等于 0 的整数: " + weight);
+        }
+        return price.multiply(weight);
     }
 
-    public void setWeight(BigDecimal weight) {
-        this.weight = weight;
-    }
+
 }

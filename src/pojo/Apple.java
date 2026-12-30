@@ -3,8 +3,9 @@ package pojo;
 import java.math.BigDecimal;
 
 public class Apple extends Fruit{
-
-    public Apple(String name, BigDecimal price, BigDecimal discount, BigDecimal weight) {
-        super(name, price, discount, weight);
+    public static final String NAME = "apple";
+    public static final BigDecimal UNIT_PRICE = new BigDecimal("8");
+    public Apple() {
+        super(NAME, UNIT_PRICE);
     }
 }
